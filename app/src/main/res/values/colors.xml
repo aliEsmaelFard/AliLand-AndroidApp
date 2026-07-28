@@ -10,7 +10,7 @@
     <color name="link_color">#FF9600</color>
 
     <!-- Main Content Background -->
-    <color name="content_background">#1A1A1A</color>
+    <color name="content_background">#121212</color>
 
     <!-- Borders -->
     <color name="border_color">#333333</color>
