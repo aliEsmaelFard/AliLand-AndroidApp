@@ -17,8 +17,9 @@ import app.aliesmaelfard.aliland.R;
 public class ArticlesFragment extends Fragment {
 
 
-    EditText etSearch ;
-    ImageView ivSearch ;
+    public EditText etSearch;
+    public ImageView ivSearch;
+
     public ArticlesFragment() {
         // Required empty public constructor
     }
