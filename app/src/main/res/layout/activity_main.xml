@@ -12,10 +12,33 @@
         android:layout_height="0dp"
         android:layout_weight="1"/>
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigation"
+    <com.google.android.material.card.MaterialCardView
+
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:menu="@menu/bottom_menu"/>
 
+        android:layout_margin="12dp"
+
+        app:cardCornerRadius="30dp"
+        app:cardElevation="12dp"
+        app:cardBackgroundColor="#181818">
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+
+            android:id="@+id/bottomNavigation"
+
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+
+            android:background="@android:color/transparent"
+
+            app:itemIconTint="@color/accent_orange"
+            app:itemTextColor="@color/white"
+
+            app:itemRippleColor="@color/link_color"
+
+            app:labelVisibilityMode="selected"
+
+            app:menu="@menu/bottom_menu"/>
+
+    </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

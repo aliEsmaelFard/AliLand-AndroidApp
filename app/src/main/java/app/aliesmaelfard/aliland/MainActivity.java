@@ -4,6 +4,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import android.os.Bundle;
+import android.view.MenuItem;
+import android.view.View;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -56,6 +58,8 @@ public class MainActivity extends AppCompatActivity {
 
             if(selectedFragment != null){
 
+                animateNavigation(item);
+
                 loadFragment(selectedFragment);
 
                 return true;
@@ -68,6 +72,28 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    private void animateNavigation(MenuItem item){
+
+        View view = findViewById(R.id.bottomNavigation);
+
+        if(view != null){
+
+            view.animate()
+                    .scaleX(1.1f)
+                    .scaleY(1.1f)
+                    .setDuration(120)
+                    .withEndAction(() -> {
+
+                        view.animate()
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .setDuration(120);
+
+                    });
+
+        }
+
+    }
     private void loadFragment(Fragment fragment){
 
         getSupportFragmentManager()

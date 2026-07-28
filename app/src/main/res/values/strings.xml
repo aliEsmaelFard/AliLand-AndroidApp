@@ -2,4 +2,7 @@
     <string name="app_name">aliland</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="articles">مقالات</string>
+    <string name="fav_articles">برگزیده‌ها</string>
+    <string name="webview">وب ویو</string>
 </resources>

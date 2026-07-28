@@ -2,4 +2,44 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- App Header / Toolbar -->
+    <color name="header_color">#0F0F0F</color>
+
+    <!-- Links / Accent -->
+    <color name="link_color">#FF9600</color>
+
+    <!-- Main Content Background -->
+    <color name="content_background">#1A1A1A</color>
+
+    <!-- Borders -->
+    <color name="border_color">#333333</color>
+
+    <!-- Text -->
+    <color name="content_text">#DBDBDB</color>
+
+    <!-- Bottom Menu -->
+    <color name="menu_background">#2B2B2B</color>
+
+    <!-- Main Background -->
+    <color name="background_dark">#121212</color>
+
+    <!-- Article cards / surfaces -->
+    <color name="surface_dark">#1E1E1E</color>
+
+    <!-- Bottom Navigation -->
+    <color name="navbar_background">#181818</color>
+
+    <!-- Header -->
+    <color name="header_background">#0D0D0D</color>
+
+    <!-- Borders -->
+    <color name="border_dark">#2C2C2C</color>
+
+    <!-- Text -->
+    <color name="text_primary">#E6E6E6</color>
+    <color name="text_secondary">#A8A8A8</color>
+
+    <!-- Orange Accent -->
+    <color name="accent_orange">#FF9800</color>
 </resources>
