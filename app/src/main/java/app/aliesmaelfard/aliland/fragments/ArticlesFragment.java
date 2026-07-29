@@ -2,6 +2,8 @@ package app.aliesmaelfard.aliland.fragments;
 
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
@@ -10,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.Toast;
 
 
 import androidx.annotation.NonNull;
@@ -60,7 +63,8 @@ public class ArticlesFragment extends Fragment {
 
     private String currentQuery = "";
 
-
+    private final Handler searchHandler = new Handler(Looper.getMainLooper());
+    private Runnable searchRunnable;
 
     public ArticlesFragment() {
         // Required empty public constructor
@@ -177,8 +181,27 @@ public class ArticlesFragment extends Fragment {
             @Override
             public void afterTextChanged(Editable s) {
 
-            }
+                String query = s.toString().trim();
 
+                searchHandler.removeCallbacksAndMessages(null);
+
+                searchRunnable = () -> {
+
+                    if (query.isEmpty()) {
+
+                        clearSearchResults();
+
+                    } else {
+
+                        performSearch(query);
+
+                    }
+
+                };
+
+                searchHandler.postDelayed(searchRunnable, 600);
+
+            }
         });
 
 
@@ -190,7 +213,6 @@ public class ArticlesFragment extends Fragment {
 
 
             if (etSearch.getText().length() > 0) {
-
 
                 etSearch.setText("");
 
@@ -307,22 +329,14 @@ public class ArticlesFragment extends Fragment {
 
         call.enqueue(new Callback<ReturnListModel<ArticleModel>>() {
 
-
-
             @Override
             public void onResponse(
                     Call<ReturnListModel<ArticleModel>> call,
                     Response<ReturnListModel<ArticleModel>> response) {
 
-
-
                 isLoading = false;
 
-
                 progressBar.setVisibility(View.GONE);
-
-
-
 
                 if (response.isSuccessful()
                         && response.body() != null) {
@@ -335,7 +349,9 @@ public class ArticlesFragment extends Fragment {
 
 
                     if (items == null || items.isEmpty()) {
-
+                        if (page == 1 && !currentQuery.isEmpty()) {
+                            Toast.makeText(getContext(), "No results found for \"" + currentQuery + "\"", Toast.LENGTH_SHORT).show();
+                        }
 
                         hasMore = false;
 
@@ -343,12 +359,12 @@ public class ArticlesFragment extends Fragment {
 
                     }
 
-
-
+                    // Replace this part
+                    if (page == 1) {
+                        adapter.clear();
+                    }
 
                     adapter.addItems(items);
-
-
 
 
 
@@ -399,23 +415,19 @@ public class ArticlesFragment extends Fragment {
 
     private void clearSearchResults() {
 
+        if(currentQuery.isEmpty())
+            return;
 
         currentQuery = "";
 
-
         page = 1;
-
         hasMore = true;
-
 
         adapter.clear();
 
-
         loadArticles();
 
-
     }
-
 
 
 
@@ -424,25 +436,21 @@ public class ArticlesFragment extends Fragment {
 
     private void performSearch(String query) {
 
+        query = query.trim();
 
-        currentQuery = query.trim();
+        if (query.equals(currentQuery))
+            return;
 
+        currentQuery = query;
 
         page = 1;
-
-
         hasMore = true;
-
 
         adapter.clear();
 
-
-
         loadArticles();
 
-
     }
-
 
 
 }
