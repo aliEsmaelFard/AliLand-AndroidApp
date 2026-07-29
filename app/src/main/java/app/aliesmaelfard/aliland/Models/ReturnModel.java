@@ -1,62 +1,35 @@
 package app.aliesmaelfard.aliland.Models;
 
-import com.google.gson.annotations.SerializedName;
-import java.util.List;
-
 public class ReturnModel<T> {
 
-    @SerializedName("success")
+    private T item;
+    private String message;
     private boolean success;
 
-    @SerializedName("page")
-    private int page;
+    public ReturnModel() {
+    }
 
-    @SerializedName("pageSize")
-    private int pageSize;
+    public T getItem() {
+        return item;
+    }
 
-    @SerializedName("total")
-    private int total;
+    public void setItem(T item) {
+        this.item = item;
+    }
 
-    @SerializedName("items")
-    private List<T> items;
+    public String getMessage() {
+        return message;
+    }
 
     public boolean isSuccess() {
         return success;
     }
 
-    public int getPage() {
-        return page;
-    }
-
-    public int getPageSize() {
-        return pageSize;
-    }
-
-    public int getTotal() {
-        return total;
-    }
-
-    public List<T> getItems() {
-        return items;
+    public void setMessage(String message) {
+        this.message = message;
     }
 
     public void setSuccess(boolean success) {
         this.success = success;
-    }
-
-    public void setPage(int page) {
-        this.page = page;
-    }
-
-    public void setPageSize(int pageSize) {
-        this.pageSize = pageSize;
-    }
-
-    public void setTotal(int total) {
-        this.total = total;
-    }
-
-    public void setItems(List<T> items) {
-        this.items = items;
     }
 }
