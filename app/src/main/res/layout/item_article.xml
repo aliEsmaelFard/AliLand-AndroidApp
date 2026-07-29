@@ -52,6 +52,8 @@
                 android:textStyle="bold"
                 android:textColor="@color/white"
                 android:layout_marginTop="4dp"
+                android:fontFamily="@font/iranyekan"
+
                 android:maxLines="2"/>
 
 
@@ -69,6 +71,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="11sp"
                 android:layout_marginTop="25dp"
+                android:fontFamily="@font/iranyekennum"
                 android:textColor="@color/white"
                 android:textAlignment="textEnd"
                 />
