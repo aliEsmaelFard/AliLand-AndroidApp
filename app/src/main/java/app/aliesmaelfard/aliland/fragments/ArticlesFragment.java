@@ -1,9 +1,7 @@
 package app.aliesmaelfard.aliland.fragments;
 
+
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
@@ -11,14 +9,58 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+
+import java.util.List;
+
+
+import app.aliesmaelfard.aliland.Api.ApiService;
+import app.aliesmaelfard.aliland.Api.RetrofitClient;
+import app.aliesmaelfard.aliland.Models.ArticleModel;
+import app.aliesmaelfard.aliland.Models.ReturnListModel;
 import app.aliesmaelfard.aliland.R;
+import app.aliesmaelfard.aliland.adapter.ArticleAdapter;
+
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 
 public class ArticlesFragment extends Fragment {
 
 
     public EditText etSearch;
     public ImageView ivSearch;
+
+
+    private RecyclerView recyclerView;
+    private ProgressBar progressBar;
+
+
+    private ArticleAdapter adapter;
+    private ApiService apiService;
+
+
+    private int page = 1;
+    private final int pageSize = 10;
+
+
+    private boolean isLoading = false;
+    private boolean hasMore = true;
+
+
+    private String currentQuery = "";
+
+
 
     public ArticlesFragment() {
         // Required empty public constructor
@@ -33,53 +75,374 @@ public class ArticlesFragment extends Fragment {
 
     }
 
+
+
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_articles, container, false);
 
-         etSearch = view.findViewById(R.id.etSearch);
-         ivSearch = view.findViewById(R.id.ivSearch);
 
-// وقتی متن تغییر کند، آیکن تبدیل می‌شود
+        View view = inflater.inflate(
+                R.layout.fragment_articles,
+                container,
+                false
+        );
+
+
+        etSearch = view.findViewById(R.id.etSearch);
+        ivSearch = view.findViewById(R.id.ivSearch);
+
+
+        recyclerView = view.findViewById(R.id.rvArticles);
+        progressBar = view.findViewById(R.id.progressBar);
+
+
+
+        apiService = RetrofitClient.getApiService();
+
+
+
+        adapter = new ArticleAdapter();
+
+
+
+        LinearLayoutManager layoutManager =
+                new LinearLayoutManager(getContext());
+
+
+        recyclerView.setLayoutManager(layoutManager);
+
+        recyclerView.setHasFixedSize(true);
+
+        recyclerView.setAdapter(adapter);
+
+
+
+
+        // First load
+        loadArticles();
+
+
+
+
+        // ==========================
+        // Search box
+        // ==========================
+
+
         etSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            public void beforeTextChanged(
+                    CharSequence s,
+                    int start,
+                    int count,
+                    int after) {
+
+            }
+
+
+            @Override
+            public void onTextChanged(
+                    CharSequence s,
+                    int start,
+                    int before,
+                    int count) {
+
+
                 if (s.length() > 0) {
-                    ivSearch.setImageResource(R.drawable.round_close_24); // تبدیل به ×
+
+
+                    ivSearch.setImageResource(
+                            R.drawable.round_close_24
+                    );
+
+
                 } else {
-                    ivSearch.setImageResource(R.drawable.search_24px); // تبدیل به سرچ
+
+
+                    ivSearch.setImageResource(
+                            R.drawable.search_24px
+                    );
+
+
                 }
+
             }
+
+
 
             @Override
-            public void afterTextChanged(Editable s) {}
-        });
+            public void afterTextChanged(Editable s) {
 
-// وقتی روی × کلیک شود
-        ivSearch.setOnClickListener(v -> {
-            if (etSearch.getText().length() > 0) {
-                etSearch.setText(""); // پاک کردن متن
-
-                // اجرای فانکشن دلخواه
-                clearSearchResults(); // ← فانکشن خودت اینجا
-            } else {
-                // اگر متن خالی بود، سرچ اجرا شود
-                performSearch(etSearch.getText().toString());
             }
+
         });
+
+
+
+
+
+
+        ivSearch.setOnClickListener(v -> {
+
+
+            if (etSearch.getText().length() > 0) {
+
+
+                etSearch.setText("");
+
+                clearSearchResults();
+
+
+            } else {
+
+
+                performSearch(
+                        etSearch.getText().toString()
+                );
+
+
+            }
+
+
+        });
+
+
+
+
+
+
+        // ==========================
+        // Infinite scrolling
+        // ==========================
+
+
+        recyclerView.addOnScrollListener(
+                new RecyclerView.OnScrollListener() {
+
+
+                    @Override
+                    public void onScrolled(
+                            @NonNull RecyclerView recyclerView,
+                            int dx,
+                            int dy) {
+
+
+                        int lastVisible =
+                                layoutManager.findLastVisibleItemPosition();
+
+
+
+                        if (lastVisible >= adapter.getItemCount() - 3
+                                && !isLoading
+                                && hasMore) {
+
+
+                            page++;
+
+                            loadArticles();
+
+
+                        }
+
+
+                    }
+
+                });
+
+
 
         return view;
+
     }
+
+
+
+
+
+
+
+    private void loadArticles() {
+
+
+        isLoading = true;
+
+
+        progressBar.setVisibility(View.VISIBLE);
+
+
+
+        Call<ReturnListModel<ArticleModel>> call;
+
+
+
+        if (currentQuery.isEmpty()) {
+
+
+            call = apiService.getArticles(
+                    page,
+                    pageSize
+            );
+
+
+        } else {
+
+
+            call = apiService.searchArticles(
+                    currentQuery,
+                    page,
+                    pageSize
+            );
+
+
+        }
+
+
+
+
+
+
+        call.enqueue(new Callback<ReturnListModel<ArticleModel>>() {
+
+
+
+            @Override
+            public void onResponse(
+                    Call<ReturnListModel<ArticleModel>> call,
+                    Response<ReturnListModel<ArticleModel>> response) {
+
+
+
+                isLoading = false;
+
+
+                progressBar.setVisibility(View.GONE);
+
+
+
+
+                if (response.isSuccessful()
+                        && response.body() != null) {
+
+
+
+                    List<ArticleModel> items =
+                            response.body().getItems();
+
+
+
+                    if (items == null || items.isEmpty()) {
+
+
+                        hasMore = false;
+
+                        return;
+
+                    }
+
+
+
+
+                    adapter.addItems(items);
+
+
+
+
+
+                    if (adapter.getItemCount()
+                            >= response.body().getTotal()) {
+
+
+                        hasMore = false;
+
+                    }
+
+
+
+                }
+
+
+            }
+
+
+
+
+            @Override
+            public void onFailure(
+                    Call<ReturnListModel<ArticleModel>> call,
+                    Throwable t) {
+
+
+                isLoading = false;
+
+
+                progressBar.setVisibility(View.GONE);
+
+
+            }
+
+
+        });
+
+
+    }
+
+
+
+
+
+
+
 
     private void clearSearchResults() {
-        etSearch.setText("");
+
+
+        currentQuery = "";
+
+
+        page = 1;
+
+        hasMore = true;
+
+
+        adapter.clear();
+
+
+        loadArticles();
+
+
     }
 
+
+
+
+
+
+
     private void performSearch(String query) {
-        // سرچ واقعی اینجاست
+
+
+        currentQuery = query.trim();
+
+
+        page = 1;
+
+
+        hasMore = true;
+
+
+        adapter.clear();
+
+
+
+        loadArticles();
+
+
     }
+
+
+
 }

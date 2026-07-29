@@ -1,50 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
     tools:context=".fragments.ArticlesFragment">
+
     <LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:layoutDirection="rtl"
         android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:padding="8dp"
         android:paddingLeft="30dp"
         android:paddingRight="30dp"
+        android:background="@color/content_background">
 
-        android:background="@color/content_background"
-        >
         <ImageView
             android:id="@+id/ivSearch"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:src="@drawable/search_24px"
-            android:rotation="90"
             android:layout_marginRight="24dp"
+            android:rotation="90"
+            android:src="@drawable/search_24px" />
 
-            />
         <EditText
             android:id="@+id/etSearch"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
             android:background="@android:color/transparent"
-            android:textColorHint="#9E9E9E"
-
-            android:hint="جستجو..."
-            android:textDirection="rtl"
             android:gravity="right|center_vertical"
-            android:padding="8dp"
+            android:hint="جستجو..."
             android:inputType="text"
             android:maxLines="1"
+            android:padding="8dp"
             android:textColor="@color/white"
-            />
-
+            android:textColorHint="#9E9E9E"
+            android:textDirection="rtl" />
 
     </LinearLayout>
 
-</FrameLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvArticles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+</LinearLayout>
