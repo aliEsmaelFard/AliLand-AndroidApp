@@ -5,10 +5,15 @@ import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.bumptech.glide.Glide;
+import com.google.android.material.appbar.MaterialToolbar;
 
 import app.aliesmaelfard.aliland.Api.ApiService;
 import app.aliesmaelfard.aliland.Api.RetrofitClient;
@@ -20,6 +25,9 @@ import retrofit2.Response;
 
 public class ArticleViewerActivity extends AppCompatActivity {
 
+    private MaterialToolbar toolbar;
+    private ImageView imgArticle;
+    private TextView tvTitle, tvMeta;
     private WebView webView;
     private ProgressBar progressBar;
     private ApiService apiService;
@@ -29,8 +37,22 @@ public class ArticleViewerActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_article_viewer);
 
+        // Find views
+        toolbar = findViewById(R.id.toolbar);
+        imgArticle = findViewById(R.id.imgArticle);
+        tvTitle = findViewById(R.id.tvTitle);
+        tvMeta = findViewById(R.id.tvMeta);
         webView = findViewById(R.id.webView);
         progressBar = findViewById(R.id.progressBar);
+
+        // Toolbar setup
+        setSupportActionBar(toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(null);   // removes title
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+        toolbar.setNavigationOnClickListener(v -> finish());
 
         // WebView settings
         WebSettings webSettings = webView.getSettings();
@@ -40,19 +62,19 @@ public class ArticleViewerActivity extends AppCompatActivity {
         webSettings.setUseWideViewPort(true);
         webSettings.setBuiltInZoomControls(false);
         webSettings.setDisplayZoomControls(false);
-
         webView.setWebViewClient(new WebViewClient());
 
         int articleId = getIntent().getIntExtra("articleid", -1);
-
         if (articleId == -1) {
             Toast.makeText(this, "Article not found", Toast.LENGTH_SHORT).show();
-            //finish();
+            finish();
             return;
         }
 
         apiService = RetrofitClient.getApiService();
         loadContent(articleId);
+
+
     }
 
     private void loadContent(int id) {
@@ -66,21 +88,32 @@ public class ArticleViewerActivity extends AppCompatActivity {
                 progressBar.setVisibility(View.GONE);
 
                 if (response.isSuccessful() && response.body() != null) {
+                    ArticleModel article = response.body().getData();
 
-                    ReturnModel<ArticleModel> res = response.body();
-                    ArticleModel article = res.getData(); // change if needed
+                    if (article != null) {
+                        // Title
+                        tvTitle.setText(article.getTitle());
 
-                    if (article != null && article.getContent() != null) {
-                        // Load HTML content
-                        String html = article.getContent();
+                        // Meta (date + author)
+                        String meta = "";
+                        if (article.getAuthor() != null) meta += article.getAuthor();
+                        if (article.getDate() != null) {
+                            if (!meta.isEmpty()) meta += "  •  ";
+                            meta += article.getDate();
+                        }
+                        tvMeta.setText(meta);
 
-                        // Optional: add some basic styling
-                        String styledHtml = "<html><head>" +
-                                "<meta name='viewport' content='width=device-width, initial-scale=1.0'>" +
-                                "<style>body{padding:16px; font-size:16px; line-height:1.6;} img{max-width:100%; height:auto;}</style>" +
-                                "</head><body>" + html + "</body></html>";
+                        // Image
+                        Glide.with(ArticleViewerActivity.this)
+                                .load(article.getImage())
+                                .centerCrop()
+                                .placeholder(R.drawable.ic_launcher_foreground)
+                                .into(imgArticle);
 
-                        webView.loadDataWithBaseURL(null, styledHtml, "text/html", "UTF-8", null);
+                        // Content (HTML)
+                        if (article.getContent() != null) {
+                            loadHtmlContent(article.getContent());
+                        }
                     }
                 } else {
                     Toast.makeText(ArticleViewerActivity.this, "Failed to load", Toast.LENGTH_SHORT).show();
@@ -93,6 +126,40 @@ public class ArticleViewerActivity extends AppCompatActivity {
                 Toast.makeText(ArticleViewerActivity.this, "Error", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void loadHtmlContent(String html) {
+        // Clean fixed sizes
+        html = html.replaceAll("(?i)(width|height)=\"[0-9]+\"", "");
+        html = html.replaceAll("(?i)style=\"[^\"]*(width|height):[^;\"]+;?[^\"]*\"", "");
+
+        String styledHtml = "<!DOCTYPE html>" +
+                "<html dir='rtl'>" +
+                "<head>" +
+                "<meta charset='UTF-8'>" +
+                "<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=no'>" +
+                "<style>" +
+                "@font-face{font-family:'Vazirmatn';src:url('file:///android_asset/fonts/iranyekennum.ttf');}" +
+                "*{box-sizing:border-box;}" +
+                "html,body{margin:0;padding:0;background:#121212;color:#E6E6E6;" +
+                "font-family:'Vazirmatn';font-size:17px;line-height:2;direction:rtl;" +
+                "text-align:justify;word-wrap:break-word;overflow-x:hidden;}" +
+                "body{padding:18px;padding-top:8px;}" +
+                "p{margin:0 0 18px 0;}" +
+                "h1,h2,h3,h4,h5,h6{color:#FFFFFF;font-weight:bold;margin:24px 0 16px;line-height:1.6;}" +
+                "a{color:#FF9800;text-decoration:none;}" +
+                "img{display:block !important;max-width:100% !important;width:auto !important;" +
+                "height:auto !important;margin:24px auto !important;float:none !important;" +
+                "border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,0.4);}" +
+                "figure,.wp-block-image,.wp-caption,.aligncenter,.alignleft,.alignright{" +
+                "display:block !important;width:100% !important;max-width:100% !important;" +
+                "float:none !important;margin:24px auto !important;text-align:center !important;}" +
+                "iframe{max-width:100%;width:100%;border:none;border-radius:12px;}" +
+                "blockquote{border-right:4px solid #FF9800;margin:16px 0;padding:12px;" +
+                "background:#1E1E1E;border-radius:8px;}" +
+                "</style></head><body>" + html + "</body></html>";
+
+        webView.loadDataWithBaseURL("file:///android_asset/", styledHtml, "text/html", "UTF-8", null);
     }
 
     @Override
