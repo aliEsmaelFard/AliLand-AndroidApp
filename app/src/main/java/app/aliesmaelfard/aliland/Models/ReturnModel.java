@@ -1,35 +1,28 @@
 package app.aliesmaelfard.aliland.Models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class ReturnModel<T> {
 
-    private T item;
-    private String message;
+    @SerializedName("success")
     private boolean success;
 
-    public ReturnModel() {
-    }
-
-    public T getItem() {
-        return item;
-    }
-
-    public void setItem(T item) {
-        this.item = item;
-    }
-
-    public String getMessage() {
-        return message;
-    }
+    @SerializedName("data")
+    private T data;
 
     public boolean isSuccess() {
         return success;
     }
 
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
     public void setSuccess(boolean success) {
         this.success = success;
+    }
+
+    public T getData() {
+        return data;
+    }
+
+    public void setData(T data) {
+        this.data = data;
     }
 }

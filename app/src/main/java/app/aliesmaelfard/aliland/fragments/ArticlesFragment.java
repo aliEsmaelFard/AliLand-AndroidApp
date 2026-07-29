@@ -1,6 +1,7 @@
 package app.aliesmaelfard.aliland.fragments;
 
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -27,6 +28,7 @@ import java.util.List;
 
 import app.aliesmaelfard.aliland.Api.ApiService;
 import app.aliesmaelfard.aliland.Api.RetrofitClient;
+import app.aliesmaelfard.aliland.ArticleViewerActivity;
 import app.aliesmaelfard.aliland.Models.ArticleModel;
 import app.aliesmaelfard.aliland.Models.ReturnListModel;
 import app.aliesmaelfard.aliland.R;
@@ -109,6 +111,20 @@ public class ArticlesFragment extends Fragment {
 
         adapter = new ArticleAdapter();
 
+        // Set click listener
+        adapter.setOnItemClickListener(item -> {
+            // Here you get the full ArticleModel of the clicked row
+
+            // Example: Open detail screen
+            Intent intent = new Intent(requireContext(), ArticleViewerActivity.class);
+            intent.putExtra("articleid", item.getId());   // Make sure ArticleModel implements Serializable or Parcelable
+            startActivity(intent);
+
+            // Or just show title for test:
+            // Toast.makeText(getContext(), item.getTitle(), Toast.LENGTH_SHORT).show();
+        });
+
+        recyclerView.setAdapter(adapter);
 
 
         LinearLayoutManager layoutManager =

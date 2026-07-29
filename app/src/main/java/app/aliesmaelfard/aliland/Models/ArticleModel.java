@@ -25,6 +25,8 @@ public class ArticleModel {
     @SerializedName("category")
     private String category;
 
+    @SerializedName("content")
+    private String content;
     public ArticleModel() {
     }
 
@@ -55,6 +57,9 @@ public class ArticleModel {
     public String getCategory() {
         return category;
     }
+    public String getContent() {
+        return content;
+    }
 
     public void setId(int id) {
         this.id = id;
@@ -82,5 +87,8 @@ public class ArticleModel {
 
     public void setCategory(String category) {
         this.category = category;
+    }
+    public void setContent(String content) {
+        this.content = content;
     }
 }

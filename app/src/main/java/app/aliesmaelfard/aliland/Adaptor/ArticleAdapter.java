@@ -30,6 +30,16 @@ public class ArticleAdapter extends RecyclerView.Adapter<ArticleAdapter.ViewHold
 
     private List<ArticleModel> list = new ArrayList<>();
 
+    private OnItemClickListener listener;
+
+    // Interface for click
+    public interface OnItemClickListener {
+        void onItemClick(ArticleModel item);
+    }
+
+    public void setOnItemClickListener(OnItemClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setItems(List<ArticleModel> items){
         list.clear();
@@ -91,6 +101,12 @@ public class ArticleAdapter extends RecyclerView.Adapter<ArticleAdapter.ViewHold
                 .error(android.R.drawable.ic_menu_report_image)
                 .into(holder.image);
 
+        // Click listener
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onItemClick(item);
+            }
+        });
 
     }
 
