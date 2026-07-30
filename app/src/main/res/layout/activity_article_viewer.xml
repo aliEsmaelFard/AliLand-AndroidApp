@@ -1,31 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="#121212">
 
     <!-- Toolbar -->
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/content_background"
-        app:navigationIcon="@drawable/ic_arrow_back"
-        app:titleTextColor="#FFFFFF"
-        app:navigationIconTint="#FFFFFF" />
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:liftOnScroll="true">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/black"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:navigationIconTint="@android:color/white"
+            app:titleTextColor="@android:color/white"
+            app:layout_scrollFlags="scroll|enterAlways"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <!-- Content -->
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:fillViewport="true">
+            android:fillViewport="true"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -37,8 +49,8 @@
                     android:id="@+id/imgArticle"
                     android:layout_width="match_parent"
                     android:layout_height="220dp"
-                    android:scaleType="centerCrop"
-                    android:background="#2C2C2C" />
+                    android:background="#2C2C2C"
+                    android:scaleType="centerCrop" />
 
                 <!-- Title -->
                 <TextView
@@ -53,35 +65,56 @@
                     android:lineSpacingExtra="4dp"
                     android:fontFamily="@font/iranyekennum" />
 
-                <TextView
-                    android:id="@+id/tvMeta"
+                <!-- Meta -->
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingHorizontal="18dp"
-                    android:paddingBottom="12dp"
-                    android:textColor="#AAAAAA"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/iranyekennum"
-                    android:gravity="right"
-                    android:textAlignment="gravity" />
+                    android:paddingBottom="12dp">
 
-                <!-- WebView for content -->
+                    <ImageView
+                        android:id="@+id/ivFavorite"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/outline_favorite_24"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"/>
+
+                    <TextView
+                        android:id="@+id/tvMeta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/iranyekennum"
+                        android:textColor="#AAAAAA"
+                        android:textSize="13sp"
+                        app:layout_constraintStart_toEndOf="@id/ivFavorite"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/ivFavorite"
+                        app:layout_constraintBottom_toBottomOf="@id/ivFavorite"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- WebView -->
                 <WebView
                     android:id="@+id/webView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="#121212" />
+                    android:background="#121212"/>
 
             </LinearLayout>
+
         </androidx.core.widget.NestedScrollView>
 
-        <!-- ProgressBar -->
+        <!-- Loading -->
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:visibility="gone" />
+            android:visibility="gone"/>
 
     </FrameLayout>
-</LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

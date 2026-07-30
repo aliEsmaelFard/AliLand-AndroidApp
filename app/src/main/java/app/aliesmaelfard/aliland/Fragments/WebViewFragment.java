@@ -1,4 +1,4 @@
-package app.aliesmaelfard.aliland.fragments;
+package app.aliesmaelfard.aliland.Fragments;
 
 import android.net.http.SslError;
 import android.os.Bundle;

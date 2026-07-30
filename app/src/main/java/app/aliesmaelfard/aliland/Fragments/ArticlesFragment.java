@@ -1,4 +1,4 @@
-package app.aliesmaelfard.aliland.fragments;
+package app.aliesmaelfard.aliland.Fragments;
 
 
 import android.content.Intent;
@@ -17,7 +17,6 @@ import android.widget.Toast;
 
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;

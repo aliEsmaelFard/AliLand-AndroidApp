@@ -9,9 +9,10 @@ import android.view.View;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import app.aliesmaelfard.aliland.fragments.ArticlesFragment;
-import app.aliesmaelfard.aliland.fragments.FavoriteArticlesFragment;
-import app.aliesmaelfard.aliland.fragments.WebViewFragment;
+import app.aliesmaelfard.aliland.Fragments.ArticlesFragment;
+import app.aliesmaelfard.aliland.Fragments.FavoriteArticlesFragment;
+import app.aliesmaelfard.aliland.Fragments.WebViewFragment;
+
 
 public class MainActivity extends AppCompatActivity {
 

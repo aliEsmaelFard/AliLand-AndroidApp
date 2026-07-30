@@ -19,6 +19,7 @@ import app.aliesmaelfard.aliland.Api.ApiService;
 import app.aliesmaelfard.aliland.Api.RetrofitClient;
 import app.aliesmaelfard.aliland.Models.ArticleModel;
 import app.aliesmaelfard.aliland.Models.ReturnModel;
+import app.aliesmaelfard.aliland.Utils.BookmarkManager;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -32,6 +33,11 @@ public class ArticleViewerActivity extends AppCompatActivity {
     private ProgressBar progressBar;
     private ApiService apiService;
 
+    private ImageView ivFavorite;
+    private BookmarkManager bookmarkManager;
+    private int articleId = -1;
+    private boolean isFavorite = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,12 +50,12 @@ public class ArticleViewerActivity extends AppCompatActivity {
         tvMeta = findViewById(R.id.tvMeta);
         webView = findViewById(R.id.webView);
         progressBar = findViewById(R.id.progressBar);
+        ivFavorite = findViewById(R.id.ivFavorite);
 
         // Toolbar setup
         setSupportActionBar(toolbar);
-        setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle(null);   // removes title
+            getSupportActionBar().setTitle(null);
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
         toolbar.setNavigationOnClickListener(v -> finish());
@@ -64,17 +70,23 @@ public class ArticleViewerActivity extends AppCompatActivity {
         webSettings.setDisplayZoomControls(false);
         webView.setWebViewClient(new WebViewClient());
 
-        int articleId = getIntent().getIntExtra("articleid", -1);
+        // Get article id
+        articleId = getIntent().getIntExtra("articleid", -1);
         if (articleId == -1) {
             Toast.makeText(this, "Article not found", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
+        bookmarkManager = new BookmarkManager(this);
         apiService = RetrofitClient.getApiService();
+
+        // Favorite button
+        updateFavoriteIcon();
+        ivFavorite.setOnClickListener(v -> toggleFavorite());
+
+        // Load article
         loadContent(articleId);
-
-
     }
 
     private void loadContent(int id) {
@@ -94,7 +106,7 @@ public class ArticleViewerActivity extends AppCompatActivity {
                         // Title
                         tvTitle.setText(article.getTitle());
 
-                        // Meta (date + author)
+                        // Meta (author + date)
                         String meta = "";
                         if (article.getAuthor() != null) meta += article.getAuthor();
                         if (article.getDate() != null) {
@@ -110,7 +122,7 @@ public class ArticleViewerActivity extends AppCompatActivity {
                                 .placeholder(R.drawable.ic_launcher_foreground)
                                 .into(imgArticle);
 
-                        // Content (HTML)
+                        // Content
                         if (article.getContent() != null) {
                             loadHtmlContent(article.getContent());
                         }
@@ -160,6 +172,34 @@ public class ArticleViewerActivity extends AppCompatActivity {
                 "</style></head><body>" + html + "</body></html>";
 
         webView.loadDataWithBaseURL("file:///android_asset/", styledHtml, "text/html", "UTF-8", null);
+    }
+
+    private void updateFavoriteIcon() {
+        if (articleId == -1) return;
+
+        isFavorite = bookmarkManager.isSaved(articleId);
+
+        if (isFavorite) {
+            ivFavorite.setImageResource(R.drawable.baseline_favorite_24);
+        } else {
+            ivFavorite.setImageResource(R.drawable.outline_favorite_24);
+        }
+    }
+
+    private void toggleFavorite() {
+        if (articleId == -1) return;
+
+        if (isFavorite) {
+            bookmarkManager.remove(articleId);
+            isFavorite = false;
+            ivFavorite.setImageResource(R.drawable.outline_favorite_24);
+            Toast.makeText(this, "از علاقه‌مندی‌ها حذف شد", Toast.LENGTH_SHORT).show();
+        } else {
+            bookmarkManager.save(articleId);
+            isFavorite = true;
+            ivFavorite.setImageResource(R.drawable.baseline_favorite_24);
+            Toast.makeText(this, "به علاقه‌مندی‌ها اضافه شد", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
