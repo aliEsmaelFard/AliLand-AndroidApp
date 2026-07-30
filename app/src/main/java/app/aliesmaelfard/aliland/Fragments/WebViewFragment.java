@@ -16,6 +16,7 @@ public class WebViewFragment extends Fragment {
 
     WebView myWebView;
 
+    String url = "https://aliland.ir/alads";
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -45,7 +46,7 @@ public class WebViewFragment extends Fragment {
             }
         });
 
-        myWebView.loadUrl("https://aliland.ir/");
+        myWebView.loadUrl(url);
 
         return view;
     }
