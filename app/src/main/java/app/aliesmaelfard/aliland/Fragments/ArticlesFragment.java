@@ -10,6 +10,9 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
@@ -291,14 +294,26 @@ public class ArticlesFragment extends Fragment {
                 });
 
 
-
+        launchAdWebView(view);
         return view;
 
     }
 
 
 
+    private  void launchAdWebView(View view)
+    {
+        WebView myWebView = view.findViewById(R.id.myWebView);
 
+        WebSettings settings = myWebView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+
+// Keep links inside WebView
+        myWebView.setWebViewClient(new WebViewClient());
+
+        myWebView.loadUrl("https://aliland.ir/alads");
+    }
 
 
 

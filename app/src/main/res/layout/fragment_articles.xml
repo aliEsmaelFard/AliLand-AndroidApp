@@ -41,11 +41,21 @@
             android:textColorHint="#9E9E9E"
             android:textDirection="rtl" />
 
+
+
     </LinearLayout>
+
+    <WebView
+        android:layout_width="match_parent"
+        android:layout_height="150px"
+        android:id="@+id/myWebView"
+
+        />
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvArticles"

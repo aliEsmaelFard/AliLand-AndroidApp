@@ -203,12 +203,12 @@ public class ArticleViewerActivity extends AppCompatActivity {
             bookmarkManager.remove(articleId);
             isFavorite = false;
             ivFavorite.setImageResource(R.drawable.outline_favorite_24);
-            Toast.makeText(this, "از علاقه‌مندی‌ها حذف شد", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "از برگزیده‌ها حذف شد", Toast.LENGTH_SHORT).show();
         } else {
             bookmarkManager.save(articleId);
             isFavorite = true;
             ivFavorite.setImageResource(R.drawable.baseline_favorite_24);
-            Toast.makeText(this, "به علاقه‌مندی‌ها اضافه شد", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "به برگزیده‌ها اضافه شد", Toast.LENGTH_SHORT).show();
         }
     }
 
