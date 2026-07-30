@@ -1,5 +1,6 @@
 package app.aliesmaelfard.aliland;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebSettings;
@@ -38,6 +39,9 @@ public class ArticleViewerActivity extends AppCompatActivity {
     private int articleId = -1;
     private boolean isFavorite = false;
 
+    private ImageView ivShare;
+
+    private String ArticleUrl = "https://aliland.ir/wp-json/mobile/v1/articles/";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -51,6 +55,9 @@ public class ArticleViewerActivity extends AppCompatActivity {
         webView = findViewById(R.id.webView);
         progressBar = findViewById(R.id.progressBar);
         ivFavorite = findViewById(R.id.ivFavorite);
+        ivShare = findViewById(R.id.ivShare);
+
+        ivShare.setOnClickListener(v -> shareText());
 
         // Toolbar setup
         setSupportActionBar(toolbar);
@@ -77,6 +84,9 @@ public class ArticleViewerActivity extends AppCompatActivity {
             finish();
             return;
         }
+
+        //complete url
+        ArticleUrl += articleId;
 
         bookmarkManager = new BookmarkManager(this);
         apiService = RetrofitClient.getApiService();
@@ -202,6 +212,15 @@ public class ArticleViewerActivity extends AppCompatActivity {
         }
     }
 
+    private void shareText() {
+
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, ArticleUrl);
+
+        startActivity(Intent.createChooser(intent, "Share via"));
+    }
     @Override
     public void onBackPressed() {
         if (webView.canGoBack()) {

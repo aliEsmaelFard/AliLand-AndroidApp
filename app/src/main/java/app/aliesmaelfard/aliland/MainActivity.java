@@ -10,14 +10,13 @@ import android.net.NetworkCapabilities;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.snackbar.Snackbar;
 
 import app.aliesmaelfard.aliland.Fragments.ArticlesFragment;
 import app.aliesmaelfard.aliland.Fragments.FavoriteArticlesFragment;
-import app.aliesmaelfard.aliland.Fragments.WebViewFragment;
+import app.aliesmaelfard.aliland.Fragments.AboutUsFragment;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -54,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_favorites) {
                 selectedFragment = new FavoriteArticlesFragment();
             } else if (id == R.id.nav_browser) {
-                selectedFragment = new WebViewFragment();
+                selectedFragment = new AboutUsFragment();
             }
 
             if (selectedFragment != null) {

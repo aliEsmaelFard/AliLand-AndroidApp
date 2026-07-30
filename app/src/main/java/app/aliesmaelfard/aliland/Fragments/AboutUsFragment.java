@@ -12,7 +12,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import app.aliesmaelfard.aliland.R;
-public class WebViewFragment extends Fragment {
+public class AboutUsFragment extends Fragment {
 
     WebView myWebView;
 
