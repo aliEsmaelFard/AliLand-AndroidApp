@@ -1,9 +1,11 @@
 package app.aliesmaelfard.aliland;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -82,7 +84,35 @@ public class ArticleViewerActivity extends AppCompatActivity {
         webSettings.setBuiltInZoomControls(false);
         webSettings.setDisplayZoomControls(false);
 
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+
+                Intent intent = new Intent(
+                        Intent.ACTION_VIEW,
+                        request.getUrl()
+                );
+
+                view.getContext().startActivity(intent);
+
+                return true; // Don't load it inside the WebView
+            }
+
+            @Override
+            @SuppressWarnings("deprecation")
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+
+                Intent intent = new Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse(url)
+                );
+
+                view.getContext().startActivity(intent);
+
+                return true; // Don't load it inside the WebView
+            }
+        });
 
         // Get article id
         articleId = getIntent().getIntExtra("articleid", -1);
@@ -253,12 +283,12 @@ public class ArticleViewerActivity extends AppCompatActivity {
             bookmarkManager.remove(articleId);
             isFavorite = false;
             ivFavorite.setImageResource(R.drawable.outline_favorite_24);
-            Toast.makeText(this, "از برگزیده‌ها حذف شد", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "از ذخیره شدها حذف شد", Toast.LENGTH_SHORT).show();
         } else {
             bookmarkManager.save(articleId);
             isFavorite = true;
             ivFavorite.setImageResource(R.drawable.baseline_favorite_24);
-            Toast.makeText(this, "به برگزیده‌ها اضافه شد", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "به ذخیره شدها اضافه شد", Toast.LENGTH_SHORT).show();
         }
     }
 

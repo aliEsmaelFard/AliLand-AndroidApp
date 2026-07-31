@@ -2,14 +2,17 @@ package app.aliesmaelfard.aliland.Fragments;
 
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -295,6 +298,34 @@ public class ArticlesFragment extends Fragment {
 
 
         launchAdWebView(view);
+
+
+        //open offer link
+        WebView myWebView = view.findViewById(R.id.myWebView);
+
+        myWebView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return true; // Block every link
+            }
+
+            @Override
+            @SuppressWarnings("deprecation")
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return true; // Block every link
+            }
+        });
+        myWebView.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_UP) {
+                Intent intent = new Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://aliland.ir/shop")
+                );
+                startActivity(intent);
+                return true;
+            }
+            return false;
+        });
         return view;
 
     }
@@ -380,7 +411,7 @@ public class ArticlesFragment extends Fragment {
 
                     if (items == null || items.isEmpty()) {
                         if (page == 1 && !currentQuery.isEmpty()) {
-                            Toast.makeText(getContext(), "No results found for \"" + currentQuery + "\"", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getContext(), "نتیجه ای یافت نشد", Toast.LENGTH_SHORT).show();
                         }
 
                         hasMore = false;

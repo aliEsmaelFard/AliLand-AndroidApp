@@ -97,7 +97,7 @@ public class ArticleAdapter extends RecyclerView.Adapter<ArticleAdapter.ViewHold
                         new CenterCrop(),
                         new RoundedCorners(30)
                 )
-                .placeholder(R.drawable.ic_launcher_foreground)
+                .placeholder(R.drawable.outline_image_24)
                 .error(android.R.drawable.ic_menu_report_image)
                 .into(holder.image);
 
