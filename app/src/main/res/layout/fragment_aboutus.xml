@@ -21,7 +21,7 @@
             android:textSize="15sp"
             android:gravity="center"
             android:textAlignment="center"
-            android:fontFamily="@font/iranyekennum"/>
+            android:fontFamily="@font/iranyekan"/>
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -44,7 +44,7 @@
                     android:textColor="@color/white"
                     android:textSize="14sp"
                     android:lineSpacingExtra="5dp"
-                    android:fontFamily="@font/iranyekennum"/>
+                    android:fontFamily="@font/iranyekan"/>
 
             </LinearLayout>
 
@@ -70,6 +70,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="وب‌سایت"
+                    android:fontFamily="@font/iranyekan"
                     android:textColor="@color/accent_orange"/>
 
                 <TextView
@@ -78,6 +79,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="فروشگاه"
+                    android:fontFamily="@font/iranyekan"
                     android:textColor="@color/accent_orange"/>
 
                 <TextView
@@ -86,6 +88,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="ایمیل"
+                    android:fontFamily="@font/iranyekan"
                     android:textColor="@color/accent_orange"/>
 
                 <TextView
@@ -94,6 +97,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="کانال تلگرام"
+                    android:fontFamily="@font/iranyekan"
                     android:textColor="@color/accent_orange"/>
 
                 <TextView
@@ -102,6 +106,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="پشتیبانی تلگرام"
+                    android:fontFamily="@font/iranyekan"
                     android:textColor="@color/accent_orange"/>
 
                 <TextView
@@ -110,6 +115,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="اینستاگرام"
+                    android:fontFamily="@font/iranyekan"
                     android:textColor="@color/accent_orange"/>
 
                 <TextView
@@ -118,6 +124,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="کانال بله"
+                    android:fontFamily="@font/iranyekan"
                     android:textColor="@color/accent_orange"/>
 
             </LinearLayout>
