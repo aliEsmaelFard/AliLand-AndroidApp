@@ -41,7 +41,7 @@ public class ArticleViewerActivity extends AppCompatActivity {
 
     private ImageView ivShare;
 
-    private String ArticleUrl = "https://aliland.ir/wp-json/mobile/v1/articles/";
+    private String ArticleUrl ;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -85,8 +85,7 @@ public class ArticleViewerActivity extends AppCompatActivity {
             return;
         }
 
-        //complete url
-        ArticleUrl += articleId;
+
 
         bookmarkManager = new BookmarkManager(this);
         apiService = RetrofitClient.getApiService();
@@ -113,7 +112,10 @@ public class ArticleViewerActivity extends AppCompatActivity {
                     ArticleModel article = response.body().getData();
 
                     if (article != null) {
-                        // Title
+
+                        ArticleUrl = article.getUrl();
+
+                                // Title
                         tvTitle.setText(article.getTitle());
 
                         // Meta (author + date)

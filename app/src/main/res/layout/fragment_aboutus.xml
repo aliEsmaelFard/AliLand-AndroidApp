@@ -62,62 +62,63 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
+                android:gravity="end"
                 android:padding="16dp">
 
                 <TextView
                     android:id="@+id/tvWebsite"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text=" https://aliland.ir"
-                    android:textColor="#1565C0"/>
+                    android:text="وب‌سایت"
+                    android:textColor="@color/accent_orange"/>
 
                 <TextView
                     android:id="@+id/tvShop"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text=" https://aliland.ir/shop"
-                    android:textColor="#1565C0"/>
+                    android:text="فروشگاه"
+                    android:textColor="@color/accent_orange"/>
 
                 <TextView
                     android:id="@+id/tvEmail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text=" info@aliland.ir"
-                    android:textColor="#1565C0"/>
+                    android:text="ایمیل"
+                    android:textColor="@color/accent_orange"/>
 
                 <TextView
                     android:id="@+id/tvTelegram"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Telegram"
-                    android:textColor="#1565C0"/>
+                    android:text="کانال تلگرام"
+                    android:textColor="@color/accent_orange"/>
 
                 <TextView
                     android:id="@+id/tvSupport"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Telegram Support"
-                    android:textColor="#1565C0"/>
+                    android:text="پشتیبانی تلگرام"
+                    android:textColor="@color/accent_orange"/>
 
                 <TextView
                     android:id="@+id/tvInstagram"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Instagram"
-                    android:textColor="#1565C0"/>
+                    android:text="اینستاگرام"
+                    android:textColor="@color/accent_orange"/>
 
                 <TextView
                     android:id="@+id/tvBale"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Bale"
-                    android:textColor="#1565C0"/>
+                    android:text="کانال بله"
+                    android:textColor="@color/accent_orange"/>
 
             </LinearLayout>
 

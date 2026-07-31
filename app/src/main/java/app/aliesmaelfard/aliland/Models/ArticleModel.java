@@ -27,6 +27,9 @@ public class ArticleModel {
 
     @SerializedName("content")
     private String content;
+
+    @SerializedName("url")
+    private String url;
     public ArticleModel() {
     }
 
@@ -60,6 +63,9 @@ public class ArticleModel {
     public String getContent() {
         return content;
     }
+    public String getUrl() {
+        return url;
+    }
 
     public void setId(int id) {
         this.id = id;
@@ -90,5 +96,8 @@ public class ArticleModel {
     }
     public void setContent(String content) {
         this.content = content;
+    }
+    public void setUrl(String url) {
+        this.url = url;
     }
 }
