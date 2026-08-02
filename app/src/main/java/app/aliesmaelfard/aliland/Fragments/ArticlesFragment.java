@@ -300,32 +300,7 @@ public class ArticlesFragment extends Fragment {
         launchAdWebView(view);
 
 
-        //open offer link
-        WebView myWebView = view.findViewById(R.id.myWebView);
 
-        myWebView.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return true; // Block every link
-            }
-
-            @Override
-            @SuppressWarnings("deprecation")
-            public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return true; // Block every link
-            }
-        });
-        myWebView.setOnTouchListener((v, event) -> {
-            if (event.getAction() == MotionEvent.ACTION_UP) {
-                Intent intent = new Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("https://aliland.ir/shop")
-                );
-                startActivity(intent);
-                return true;
-            }
-            return false;
-        });
         return view;
 
     }
@@ -344,6 +319,21 @@ public class ArticlesFragment extends Fragment {
         myWebView.setWebViewClient(new WebViewClient());
 
         myWebView.loadUrl("https://aliland.ir/alads");
+
+        //open offer link
+
+
+        myWebView.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_UP) {
+                Intent intent = new Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://aliland.ir/shop")
+                );
+                startActivity(intent);
+                return true;
+            }
+            return false;
+        });
     }
 
 
