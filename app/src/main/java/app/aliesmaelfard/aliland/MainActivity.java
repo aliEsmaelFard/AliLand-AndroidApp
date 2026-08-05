@@ -8,15 +8,21 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.snackbar.Snackbar;
 
+import app.aliesmaelfard.aliland.Api.AdUrlRetrofitClient;
 import app.aliesmaelfard.aliland.Fragments.ArticlesFragment;
 import app.aliesmaelfard.aliland.Fragments.FavoriteArticlesFragment;
 import app.aliesmaelfard.aliland.Fragments.AboutUsFragment;
+import app.aliesmaelfard.aliland.Models.AdUrlModel;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -63,6 +69,9 @@ public class MainActivity extends AppCompatActivity {
             }
             return false;
         });
+
+
+
     }
 
     private boolean isInternetAvailable() {

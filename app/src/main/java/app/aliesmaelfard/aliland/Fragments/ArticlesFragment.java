@@ -8,6 +8,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -31,9 +32,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 
+import app.aliesmaelfard.aliland.Api.AdUrlRetrofitClient;
 import app.aliesmaelfard.aliland.Api.ApiService;
 import app.aliesmaelfard.aliland.Api.RetrofitClient;
 import app.aliesmaelfard.aliland.ArticleViewerActivity;
+import app.aliesmaelfard.aliland.Models.AdUrlModel;
 import app.aliesmaelfard.aliland.Models.ArticleModel;
 import app.aliesmaelfard.aliland.Models.ReturnListModel;
 import app.aliesmaelfard.aliland.R;
@@ -72,6 +75,8 @@ public class ArticlesFragment extends Fragment {
 
     private final Handler searchHandler = new Handler(Looper.getMainLooper());
     private Runnable searchRunnable;
+
+    private String addURl = "";
 
     public ArticlesFragment() {
         // Required empty public constructor
@@ -307,37 +312,80 @@ public class ArticlesFragment extends Fragment {
 
 
 
-    private  void launchAdWebView(View view)
-    {
-        WebView myWebView = view.findViewById(R.id.myWebView);
+    private void launchAdWebView(View view) {
 
-        WebSettings settings = myWebView.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
+        getAdUrl(new OnAdUrlReceived() {
 
-// Keep links inside WebView
-        myWebView.setWebViewClient(new WebViewClient());
+            @Override
+            public void onReceived(String url) {
 
-        myWebView.loadUrl("https://aliland.ir/alads");
+                WebView myWebView = view.findViewById(R.id.myWebView);
 
-        //open offer link
+                WebSettings settings = myWebView.getSettings();
+                settings.setJavaScriptEnabled(true);
+                settings.setDomStorageEnabled(true);
+                myWebView.setVerticalScrollBarEnabled(false);
+                myWebView.setHorizontalScrollBarEnabled(false);
+                myWebView.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
+                myWebView.setWebViewClient(new WebViewClient());
+                myWebView.loadUrl("https://aliland.ir/alads");
 
-        myWebView.setOnTouchListener((v, event) -> {
-            if (event.getAction() == MotionEvent.ACTION_UP) {
-                Intent intent = new Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("https://aliland.ir/shop")
-                );
-                startActivity(intent);
-                return true;
+                if (url == null || url.trim().length() <= 3)
+                    return;
+
+                myWebView.setOnTouchListener((v, event) -> {
+
+                    if (event.getAction() == MotionEvent.ACTION_UP) {
+
+                        Intent intent = new Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse(url)
+                        );
+
+                        startActivity(intent);
+
+                        return true;
+                    }
+
+                    return false;
+                });
             }
-            return false;
         });
     }
 
+    private void getAdUrl(final OnAdUrlReceived listener) {
 
+        AdUrlRetrofitClient.getApiService()
+                .getAdUrl()
+                .enqueue(new Callback<AdUrlModel>() {
 
+                    @Override
+                    public void onResponse(Call<AdUrlModel> call, Response<AdUrlModel> response) {
+
+                        if (response.isSuccessful() && response.body() != null) {
+
+                            String url = response.body().getLinkUrl();
+
+                            listener.onReceived(url);
+
+                        } else {
+
+                            listener.onReceived(null);
+
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<AdUrlModel> call, Throwable t) {
+
+                        Log.e("AD_URL", t.getMessage());
+
+                        listener.onReceived(null);
+
+                    }
+                });
+    }
     private void loadArticles() {
 
 
@@ -504,4 +552,7 @@ public class ArticlesFragment extends Fragment {
     }
 
 
+    interface OnAdUrlReceived {
+        void onReceived(String url);
+    }
 }
