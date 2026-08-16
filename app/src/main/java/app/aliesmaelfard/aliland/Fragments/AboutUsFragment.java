@@ -35,8 +35,8 @@ public class AboutUsFragment extends Fragment {
                         "دانشنامه متافیزیک علی لند همواره با حفظ حریم خصوصی کاربران به فعالیت خود ادامه داده است."
         );
 
-        setLink(view,R.id.tvWebsite,"https://aliland.ir");
-        setLink(view,R.id.tvShop,"https://aliland.ir/shop");
+//        setLink(view,R.id.tvWebsite,"https://aliland.ir");
+//        setLink(view,R.id.tvShop,"https://aliland.ir/shop");
         setLink(view,R.id.tvTelegram,"https://t.me/IRALILAND");
         setLink(view,R.id.tvSupport,"https://t.me/ALI_LAND_IR");
         setLink(view,R.id.tvInstagram,"https://instagram.com/aliland.ir");

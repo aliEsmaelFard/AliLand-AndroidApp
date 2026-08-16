@@ -23,6 +23,17 @@
             android:textAlignment="center"
             android:fontFamily="@font/iranyekan"/>
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="www.aliland.ir"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:fontFamily="@font/iranyekan"/>
+
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -44,6 +55,7 @@
                     android:textColor="@color/white"
                     android:textSize="14sp"
                     android:lineSpacingExtra="5dp"
+                    android:justificationMode="inter_word"
                     android:fontFamily="@font/iranyekan"/>
 
             </LinearLayout>
@@ -65,28 +77,27 @@
                 android:gravity="end"
                 android:padding="16dp">
 
-                <TextView
-                    android:id="@+id/tvWebsite"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="وب‌سایت"
-                    android:fontFamily="@font/iranyekan"
-                    android:textColor="@color/accent_orange"/>
+<!--                <TextView-->
+<!--                    android:id="@+id/tvWebsite"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:text="وب‌سایت"-->
+<!--                    android:fontFamily="@font/iranyekan"-->
+<!--                    android:textColor="@color/accent_orange"/>-->
 
-                <TextView
-                    android:id="@+id/tvShop"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="فروشگاه"
-                    android:fontFamily="@font/iranyekan"
-                    android:textColor="@color/accent_orange"/>
+<!--                <TextView-->
+<!--                    android:id="@+id/tvShop"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginTop="12dp"-->
+<!--                    android:text="فروشگاه"-->
+<!--                    android:fontFamily="@font/iranyekan"-->
+<!--                    android:textColor="@color/accent_orange"/>-->
 
                 <TextView
                     android:id="@+id/tvEmail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
                     android:text="ایمیل"
                     android:fontFamily="@font/iranyekan"
                     android:textColor="@color/accent_orange"/>

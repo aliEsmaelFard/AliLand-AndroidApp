@@ -89,12 +89,12 @@ public class ArticleViewerActivity extends AppCompatActivity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
 
-                Intent intent = new Intent(
-                        Intent.ACTION_VIEW,
-                        request.getUrl()
-                );
-
-                view.getContext().startActivity(intent);
+//                Intent intent = new Intent(
+//                        Intent.ACTION_VIEW,
+//                        request.getUrl()
+//                );
+//
+//                view.getContext().startActivity(intent);
 
                 return true; // Don't load it inside the WebView
             }
@@ -103,12 +103,12 @@ public class ArticleViewerActivity extends AppCompatActivity {
             @SuppressWarnings("deprecation")
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
 
-                Intent intent = new Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse(url)
-                );
-
-                view.getContext().startActivity(intent);
+//                Intent intent = new Intent(
+//                        Intent.ACTION_VIEW,
+//                        Uri.parse(url)
+//                );
+//
+//                view.getContext().startActivity(intent);
 
                 return true; // Don't load it inside the WebView
             }
@@ -215,6 +215,8 @@ public class ArticleViewerActivity extends AppCompatActivity {
         } catch (Exception e) {
             Log.e("FONT_TEST", "FAILED", e);
         }
+
+
         String styledHtml =
                 "<!DOCTYPE html>" +
                         "<html dir='rtl'>" +
@@ -222,9 +224,10 @@ public class ArticleViewerActivity extends AppCompatActivity {
                         "<meta charset='utf-8'>" +
                         "<meta name='viewport' content='width=device-width, initial-scale=1'>" +
                         "<style>" +
+
                         "@font-face{" +
                         "font-family:'IranYekan';" +
-                        "src: url('font/iranyekan.ttf') format('truetype');" +
+                        "src:url('font/iranyekan.ttf') format('truetype');" +
                         "}" +
 
                         "*{" +
@@ -242,18 +245,36 @@ public class ArticleViewerActivity extends AppCompatActivity {
                         "text-align:justify;" +
                         "}" +
 
+                        "a{" +
+                        "color:inherit;" +
+                        "text-decoration:none;" +
+                        "background:transparent;" +
+                        "-webkit-tap-highlight-color:transparent;" +
+                        "}" +
+
+                        "a:active," +
+                        "a:focus," +
+                        "a:visited{" +
+                        "color:inherit;" +
+                        "text-decoration:none;" +
+                        "background:transparent;" +
+                        "outline:none;" +
+                        "}" +
+
                         "img{" +
                         "max-width:100%;" +
                         "height:auto;" +
                         "display:block;" +
                         "margin:20px auto;" +
                         "}" +
+
                         "</style>" +
                         "</head>" +
                         "<body>" +
                         html +
                         "</body>" +
                         "</html>";
+
 
         webView.loadDataWithBaseURL(
                 "file:///android_asset/",
